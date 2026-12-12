@@ -1,0 +1,9 @@
+# Python 3.12 (results produced with 3.12.10; CPU)
+numpy==1.26.4
+scipy==1.14.1
+pandas==2.2.3
+torch==2.6.0
+# Optional, only for video input (pose extraction). The study ran it in a separate environment with
+# rtmlib==0.0.16, onnxruntime==1.31.1, OpenCV 5.0.0 and numpy 2.5.4; ffprobe (FFmpeg) on PATH gives the frame time stamps.
+# rtmlib==0.0.16
+# onnxruntime==1.31.1

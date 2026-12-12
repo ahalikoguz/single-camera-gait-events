@@ -1,0 +1,5 @@
+# IDE and Python caches
+.idea/
+__pycache__/
+*.pyc
+.pytest_cache/

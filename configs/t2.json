@@ -1,0 +1,13 @@
+{
+ "note": "T2 / T2-G settings. The training section is read by scripts/train_t2.py (defaults identical to gaitevents.train.RECIPE). Inference (gaitevents.model): mean sigmoid probability of the five seeds, local maxima above 0.2 at least 0.5 s apart for the same event and foot, three-point parabolic refinement.",
+ "architecture": {"width": 32, "dropout": 0.3, "kernel": 3, "dilations": [1, 2, 4, 2, 1], "n_input": 35, "n_output": 4,
+                  "parameters_per_seed": 22084, "receptive_field_samples": 21},
+ "inference": {"threshold": 0.2, "min_interval_s": 0.5, "seeds": [1, 2, 3, 4, 5]},
+ "training": {"width": 32, "dropout": 0.3, "sigma_ms": 20.0, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 64,
+              "batches_per_epoch": 100, "epochs": 38},
+ "seeds": [1, 2, 3, 4, 5],
+ "bank": {"samples_per_cell": 16000, "seed_T2": 20261128, "seed_T2-G_new_sets": 20261129},
+ "units": {"T2": "real Kuopio (side) and DualSystem (frontal, side) skeletons + frontal and rear virtual sequences of Kuopio and DualSystem (15,305 units, 7 cells)",
+           "T2-G": "T2 units + frontal and rear virtual sequences of Fukuchi, Schreiber and Van Criekinge (27,853 units, 13 cells)"},
+ "camera_height_m": {"kuopio": 1.07, "dualsystem": 1.27, "virtual": "own camera height", "jitter_real": 0.1}
+}

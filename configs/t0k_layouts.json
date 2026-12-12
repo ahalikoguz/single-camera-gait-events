@@ -1,0 +1,53 @@
+{
+ "note": "Frozen T0-k settings (study version t0k_layouts 1.2). Per view and event type: [signal, hysteresis in person-scale units, shift model]; corrected time = raw rule time - shift, shift = a_ms or a_ms + b_ms_per_s * T, T = stride time of the clip's own ICs (default_stride_s if none). camera_height_m: documented range above the walking surface; t2_camera_height_m: the height given to T2. unstable: event types without a consistent candidate in the layout's virtual camera (results descriptive). order: tie-break of nearest_layout.",
+ "rule": {"pad_samples": 10, "min_segment_samples": 5, "min_interval_s": 0.5, "edge_confirmation": "both sides", "translation_threshold": 0.25, "stride_same_foot_s": [0.6, 2.5], "stride_opposite_foot_s": [0.3, 1.25]},
+ "layouts": {
+  "gpjatk_front": {"description": "GPJATK frontal camera (C2/C4; the person approaches): overground, camera 1.34-1.39 m, approach from about 7.3 m to 1.5-2 m, 25 fps", "role": "test", "treadmill": 0, "camera_height_m": [1.34, 1.39], "t2_camera_height_m": 1.365, "order": 4, "views": {
+    "front": {"IC": ["SINGLE", 0.075, {"type": "constant", "a_ms": 21.54923924819574}], "FC": ["SINGLE", 0.1, {"type": "constant", "a_ms": 25.530128374090744}], "unstable": []}
+  }},
+  "gpjatk_side": {"description": "GPJATK side camera (C1/C3): overground, 1.34-1.39 m, about 3.4 m beside the walking line, 25 fps", "role": "test", "treadmill": 0, "camera_height_m": [1.34, 1.39], "t2_camera_height_m": 1.365, "order": 5, "views": {
+    "side": {"IC": ["ANKLE", 0.2, {"type": "constant", "a_ms": 0.5506453538508538}], "FC": ["ANKLE", 0.2, {"type": "constant", "a_ms": -36.60297728063622}], "unstable": []}
+  }},
+  "gpjatk_rear": {"description": "GPJATK rear camera (secondary; the person walks away): overground, 1.34-1.39 m, from 1.5-2 m to about 7.3 m, 25 fps", "role": "test", "treadmill": 0, "camera_height_m": [1.34, 1.39], "t2_camera_height_m": 1.365, "order": 3, "views": {
+    "rear": {"IC": ["DIFF", 0.05, {"type": "constant", "a_ms": -0.6264262755255601}], "FC": ["DIFF", 0.05, {"type": "linear", "a_ms": 71.48912126048926, "b_ms_per_s": -229.52800898564453, "default_stride_s": 1.0487388883012938}], "unstable": []}
+  }},
+  "koa_kam_rear_0p60_0p90": {"description": "KOA_KAM rear camera, treadmill, 2.4 m behind the belt centre; camera height 0.60-0.90 m above the belt (sensitivity scenario)", "role": "test", "treadmill": 1, "camera_height_m": [0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9], "t2_camera_height_m": 0.75, "order": 9, "views": {
+    "rear": {"IC": ["SINGLE", 0.075, {"type": "linear", "a_ms": -182.55551007276824, "b_ms_per_s": -72.11187249925743, "default_stride_s": 1.3437879100892562}], "FC": ["SINGLE", 0.1, {"type": "linear", "a_ms": -120.02008111103001, "b_ms_per_s": -95.56229667972107, "default_stride_s": 1.3437879100892562}], "unstable": ["IC", "FC"]}
+  }},
+  "koa_kam_rear_0p90": {"description": "KOA_KAM rear camera, treadmill, 2.4 m behind the belt centre, 0.90 m above the belt (primary), 30 Hz", "role": "test", "treadmill": 1, "camera_height_m": [0.9, 0.9], "t2_camera_height_m": 0.9, "order": 8, "views": {
+    "rear": {"IC": ["DIFF", 0.05, {"type": "constant", "a_ms": 3.7345132236374923}], "FC": ["DIFF", 0.05, {"type": "linear", "a_ms": 107.59651630990966, "b_ms_per_s": -272.47193937659404, "default_stride_s": 1.348525692350297}], "unstable": ["FC"]}
+  }},
+  "koa_kam_rear_0p665": {"description": "KOA_KAM rear camera, 0.9 m above the laboratory floor with a belt about 0.235 m high (0.665 m above the belt; sensitivity scenario)", "role": "test", "treadmill": 1, "camera_height_m": [0.665, 0.665], "t2_camera_height_m": 0.665, "order": 7, "views": {
+    "rear": {"IC": ["SINGLE", 0.075, {"type": "linear", "a_ms": -164.02950683302473, "b_ms_per_s": -93.75075627806388, "default_stride_s": 1.3441434421802088}], "FC": ["SINGLE", 0.1, {"type": "linear", "a_ms": -120.90409083966567, "b_ms_per_s": -104.98942621466689, "default_stride_s": 1.3441434421802088}], "unstable": ["FC"]}
+  }},
+  "toaga_front_1p11": {"description": "TOAGA lower phone 1.11 m, frontal, overground corridor of about 13 m", "role": "development", "treadmill": 0, "camera_height_m": [1.11, 1.11], "t2_camera_height_m": 1.11, "order": 13, "views": {
+    "front": {"IC": ["DIFF", 0.05, {"type": "linear", "a_ms": -112.29495522433997, "b_ms_per_s": 297.9889334871721, "default_stride_s": 1.0788801057487278}], "FC": ["SINGLE", 0.1, {"type": "constant", "a_ms": 38.01716357434892}], "unstable": []}
+  }},
+  "toaga_rear_1p11": {"description": "TOAGA lower phone 1.11 m, rear", "role": "development", "treadmill": 0, "camera_height_m": [1.11, 1.11], "t2_camera_height_m": 1.11, "order": 11, "views": {
+    "rear": {"IC": ["SINGLE", 0.075, {"type": "linear", "a_ms": -130.16032191931285, "b_ms_per_s": -157.7474452263565, "default_stride_s": 1.0561294849474905}], "FC": ["SINGLE", 0.1, {"type": "linear", "a_ms": -86.19856569237571, "b_ms_per_s": -194.47412338782746, "default_stride_s": 1.0561294849474905}], "unstable": ["FC"]}
+  }},
+  "toaga_front_2p05": {"description": "TOAGA upper phone 2.05 m (tilted down), frontal", "role": "development", "treadmill": 0, "camera_height_m": [2.05, 2.05], "t2_camera_height_m": 2.05, "order": 14, "views": {
+    "front": {"IC": ["SINGLE", 0.075, {"type": "constant", "a_ms": -13.239764424362477}], "FC": ["SINGLE", 0.1, {"type": "constant", "a_ms": 30.958872347078614}], "unstable": []}
+  }},
+  "toaga_rear_2p05": {"description": "TOAGA upper phone 2.05 m, rear", "role": "development", "treadmill": 0, "camera_height_m": [2.05, 2.05], "t2_camera_height_m": 2.05, "order": 12, "views": {
+    "rear": {"IC": ["DIFF", 0.05, {"type": "constant", "a_ms": -3.447342271509335}], "FC": ["DIFF", 0.05, {"type": "linear", "a_ms": 75.76115654403822, "b_ms_per_s": -234.68394296293582, "default_stride_s": 1.0496593555296394}], "unstable": []}
+  }},
+  "eviora_har_1p80": {"description": "EVIORA-HAR cameras 1.8 m, 60 fps; view assigned automatically per segment (three views)", "role": "test", "treadmill": 0, "camera_height_m": [1.8, 1.8], "t2_camera_height_m": 1.8, "order": 2, "views": {
+    "front": {"IC": ["SINGLE", 0.075, {"type": "constant", "a_ms": 0.17569711871501248}], "FC": ["SINGLE", 0.1, {"type": "constant", "a_ms": 26.886005465453167}], "unstable": []},
+    "rear": {"IC": ["SINGLE", 0.075, {"type": "constant", "a_ms": 5.122021794486287}], "FC": ["DIFF", 0.05, {"type": "linear", "a_ms": 78.07950573000937, "b_ms_per_s": -232.77108401927373, "default_stride_s": 1.0531054020046353}], "unstable": []},
+    "side": {"IC": ["ANKLE", 0.2, {"type": "constant", "a_ms": 0.5435694001474367}], "FC": ["ANKLE", 0.2, {"type": "constant", "a_ms": -36.77673173814622}], "unstable": []}
+  }},
+  "health_gait_side_1p35": {"description": "Health&Gait side view, camera 1.35 m (assumed)", "role": "test", "treadmill": 0, "camera_height_m": [1.35, 1.35], "t2_camera_height_m": 1.35, "order": 6, "views": {
+    "side": {"IC": ["ANKLE", 0.2, {"type": "constant", "a_ms": 1.0922325115403364}], "FC": ["ANKLE", 0.2, {"type": "constant", "a_ms": -39.083278390098954}], "unstable": []}
+  }},
+  "kuopio_side_1p07": {"description": "Kuopio side camera, overground, 1.07 m (development layout)", "role": "development", "treadmill": 0, "camera_height_m": [1.07, 1.07], "t2_camera_height_m": 1.07, "order": 10, "views": {
+    "side": {"IC": ["ANKLE", 0.2, {"type": "constant", "a_ms": 1.8313665316826988}], "FC": ["ANKLE", 0.2, {"type": "constant", "a_ms": -37.86068169165202}], "unstable": []}
+  }},
+  "dualsystem_front_1p27": {"description": "DualSystem frontal phone, treadmill, 1.27 m above the belt (development layout)", "role": "development", "treadmill": 1, "camera_height_m": [1.27, 1.27], "t2_camera_height_m": 1.27, "order": 0, "views": {
+    "front": {"IC": ["SINGLE", 0.075, {"type": "constant", "a_ms": 21.531567273749275}], "FC": ["SINGLE", 0.1, {"type": "linear", "a_ms": -63.969896092997615, "b_ms_per_s": 77.44601520873341, "default_stride_s": 1.3862448415456718}], "unstable": []}
+  }},
+  "dualsystem_side_1p27": {"description": "DualSystem side phone, treadmill, 1.27 m above the belt (development layout)", "role": "development", "treadmill": 1, "camera_height_m": [1.27, 1.27], "t2_camera_height_m": 1.27, "order": 1, "views": {
+    "side": {"IC": ["ANKLE", 0.2, {"type": "constant", "a_ms": 14.233913381312746}], "FC": ["ANKLE", 0.2, {"type": "constant", "a_ms": -74.09181672687026}], "unstable": []}
+  }}
+ }
+}

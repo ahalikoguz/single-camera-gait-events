@@ -1,0 +1,39 @@
+{
+ "T2": {
+  "TP": 14,
+  "FP": 0,
+  "FN": 0,
+  "pooled_F1": 1.0,
+  "cohort_F1": 1.0,
+  "n_persons": 1
+ },
+ "T0-k": {
+  "TP": 14,
+  "FP": 0,
+  "FN": 0,
+  "pooled_F1": 1.0,
+  "cohort_F1": 1.0,
+  "n_persons": 1
+ },
+ "comparison": {
+  "a": "T2",
+  "b": "T0-k",
+  "n_persons": 1,
+  "removed_persons": [],
+  "mean_difference": 0.0,
+  "interval": null,
+  "sign_flip": {
+   "p": 1.0,
+   "method": "exact",
+   "n": 1
+  }
+ },
+ "settings": {
+  "event": "IC",
+  "views": null,
+  "tolerance_ms": 50.0,
+  "edge_ms": 100.0,
+  "interval_margin_ms": 0.0,
+  "shift_ms": {}
+ }
+}
